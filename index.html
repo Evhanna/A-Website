@@ -9,8 +9,15 @@
 
       <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+   import { getAuth, onAuthStateChanged, signOut }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+          document.getElementById("logoutBtn").addEventListener("click", () => {
+  signOut(auth).then(() => {
+    window.location.href = "login.html";
+  });
+});
+          
     const firebaseConfig = {
       apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
       authDomain: "a-website-63996.firebaseapp.com",
@@ -33,6 +40,8 @@
     
 
 <body style="text-align:center; background-color:#2B4A2D;">
+    <button id="logoutBtn">Logout</button>
+    
     <a href="House of Marionne.html">
         <img src="1b.png"
              width="250">
@@ -111,6 +120,11 @@
    <style> 
    body {font-family: "Comfortaa", sans-serif;
         } 
+#logoutBtn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+}
    </style>
   
 </body>
